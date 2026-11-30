@@ -3924,7 +3924,6 @@ const yl = [
     {
       name: 'Rakesh Darji',
       role: 'Partner and co-founder',
-      photo: '/images/rakesh-darji.webp',
       focus: ['Accounting (Ind AS)', 'Tax', 'FP&A', 'Fintech', 'HR Services', 'Payroll'],
       background: [
         'More than 20 years of corporate experience and professional expertise.',
