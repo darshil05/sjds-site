@@ -50,7 +50,8 @@ try {
   };
 
   for (const page of pages) {
-    const url = SEO.site + (page === '/' ? '/' : page);
+    // Amplify serves pre-rendered pages at /path/ (it 301s /path to /path/), so canonicals use the slash form.
+    const url = SEO.site + (page === '/' ? '/' : `${page}/`);
     const title = SEO.title(page);
     const description = SEO.description(page);
     const body = renderToString(React.createElement(App, { ssrPath: page }));
@@ -77,7 +78,7 @@ try {
     pages
       .map((p) => {
         const priority = p === '/' ? '1.0' : p.split('/').length === 2 ? '0.8' : '0.6';
-        return `  <url><loc>${SEO.site}${p === '/' ? '/' : p}</loc><lastmod>${today}</lastmod><priority>${priority}</priority></url>`;
+        return `  <url><loc>${SEO.site}${p === '/' ? '/' : `${p}/`}</loc><lastmod>${today}</lastmod><priority>${priority}</priority></url>`;
       })
       .join('\n') +
     '\n</urlset>\n';

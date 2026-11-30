@@ -5015,7 +5015,8 @@ function Vf(e) {
   t || ((t = document.createElement('link')), (t.rel = 'canonical'), document.head.appendChild(t));
   const n = e.searchParams.get('tab'),
     r = n && W.some((i) => i.slug === n) ? n : null;
-  t.href = $f + (r ? `/services/${r}` : e.pathname === '' ? '/' : e.pathname);
+  const canonicalPath = r ? `/services/${r}` : e.pathname === '' ? '/' : e.pathname;
+  t.href = $f + (canonicalPath === '/' ? '/' : `${canonicalPath.replace(/\/$/, '')}/`);
   // Keep social-sharing tags in step with the page being viewed.
   const meta = (attr, key, value) => {
     const el = document.querySelector(`meta[${attr}="${key}"]`);
