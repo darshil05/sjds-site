@@ -1,5 +1,6 @@
-/* SJDS & Co. website — app code (pages, components, routing). */
+/* JDS Advisory LLP website — app code (pages, components, routing). */
 import * as D from 'react';
+import BackToTop from './BackToTop.jsx';
 
 const ci = D; // second React alias used by the original build
 import {
@@ -145,19 +146,23 @@ const yl = [
       <header
         className={`sticky top-0 z-50 transition-all duration-200 ${s ? 'bg-white/95 backdrop-blur-md shadow-sm border-b border-[#E5E7EB] py-3' : 'bg-white border-b border-[#E5E7EB] py-3.5'}`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-6 xl:px-8">
+        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-6 xl:px-8">
           <div className="flex items-center justify-between gap-2 xl:gap-4">
             <a
               href="/"
               onClick={(p) => {
                 (p.preventDefault(), c('/'));
               }}
-              aria-label="SJDS & Co. Home"
+              aria-label="JDS Advisory LLP Home"
               className="cursor-pointer group flex items-center gap-2.5 sm:gap-3 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0057C2] rounded flex-shrink-0"
             >
-              <span className="font-serif text-[26px] leading-none font-medium text-[#112B3A] group-hover:text-[#0057C2] transition-colors whitespace-nowrap">
-                SJDS & Co.
-              </span>
+              <img
+                src="/images/logo.png"
+                alt="JDS Advisory LLP"
+                width={710}
+                height={81}
+                className="h-7 sm:h-8 w-auto transition-opacity group-hover:opacity-80"
+              />
             </a>
             {o && (
               <nav
@@ -937,132 +942,155 @@ const yl = [
       ],
     },
     {
-      id: 'growth-capital',
+      id: 'hr-services',
       subServices: [
         {
-          name: 'Mergers and Acquisitions',
+          name: 'HR Policies, Handbook and Structure',
           description:
-            'Buy-side and sell-side support from planning and target evaluation through to closing.',
+            'Employee handbook, code of conduct, leave, travel, reimbursement and WFH policies, letter templates, organisation chart and job descriptions, aligned with Shops & Establishments rules and the Labour Codes.',
         },
         {
-          name: 'Financial and Tax Due Diligence',
+          name: 'Payroll Processing and Salary Structuring',
           description:
-            'Desktop reviews and detailed financial and tax due diligence, with findings linked to price and deal terms.',
+            'Monthly payroll and payslips, tax-efficient CTC structures, TDS on salary, Form 16, investment-proof verification and full & final settlements.',
         },
         {
-          name: 'Valuation',
+          name: 'Statutory and Labour Law Compliance',
           description:
-            'Business, share and intangible asset valuations, purchase price allocation and impairment testing, including valuations by a Registered Valuer where the Companies Act, 2013 requires one.',
+            'PF, ESIC, Professional Tax, Labour Welfare Fund, gratuity, bonus and maternity benefit, Shops & Establishments registrations, statutory registers and the transition to the Labour Codes.',
         },
         {
-          name: 'Equity Fund Raising',
+          name: 'Recruitment and Onboarding Support',
           description:
-            'Support in raising capital from venture capital and private equity investors, including financial models, information memoranda and negotiation support.',
+            'Manpower planning and hiring budgets, job descriptions, screening and interview frameworks, background verification and structured induction.',
         },
         {
-          name: 'IPO Readiness',
+          name: 'Performance and Compensation Management',
           description:
-            'Restated financial statements, financial information for offer documents and listing-readiness reviews for main board and SME platforms.',
+            'KRA and KPI frameworks, appraisal cycles, salary benchmarking, increment matrices, incentive and variable-pay schemes, and ESOP advisory with our tax team.',
         },
         {
-          name: 'Restructuring and Post-Merger Integration',
+          name: 'HR Audit and Due Diligence',
           description:
-            'Schemes of arrangement, group restructuring and integration of finance functions after a transaction.',
+            'Labour law and payroll compliance audit, review of contracts, policies and records, contingent liabilities and a prioritised remediation plan, especially before fundraising, an acquisition or an IPO.',
+        },
+        {
+          name: 'POSH Compliance',
+          description:
+            'POSH policy, constitution and orientation of the Internal Committee, employee awareness sessions and annual report filing under the POSH Act, 2013.',
+        },
+        {
+          name: 'HR Technology and Outsourced HR Desk',
+          description:
+            'HRMS and payroll software selection and implementation, attendance and leave automation, HR MIS dashboards and a Virtual HR Manager on retainer.',
         },
       ],
-      slug: 'growth-capital-transaction-readiness',
-      title: 'M&A, Due Diligence & IPO Readiness',
-      tagline: 'Mergers and acquisitions, due diligence, valuation, fund raising and IPO readiness.',
-      badge: 'Project',
+      slug: 'hr-services',
+      title: 'HR Services',
+      tagline: 'People, payroll and compliance, managed with the precision of a professional firm.',
+      badge: 'Retainer or project',
       summary:
-        'We support buyers, sellers, investors and boards from planning to closing: buy-side and sell-side transaction support, financial and tax due diligence, business and asset valuation, equity fund raising, IPO readiness for main board and SME platforms, and restructuring and post-merger integration. Valuations are carried out by a Registered Valuer where the Companies Act, 2013 requires one.',
+        'We help start-ups, SMEs, family businesses and Indian subsidiaries of foreign companies set up, run and strengthen their HR function: HR policies and structure, payroll and salary structuring, statutory and labour law compliance, recruitment and onboarding, performance and compensation, HR audits, POSH compliance and HR technology. We work as a one-time project or as an ongoing outsourced HR and payroll partner.',
       problemSolved:
-        'Transactions lose value or time when earnings are not well understood, valuations are not supported, related-party balances are unclear or the records cannot withstand the scrutiny of a buyer, investor or listing process.',
+        'A growing business needs payroll that is right every month, full statutory compliance and clear policies. Because HR sits close to finance, tax and legal compliance, we work alongside our tax and accounting teams, so payroll, TDS, statutory dues and the books stay aligned and issues are found early, not during an inspection or due diligence.',
       institutionalPillars: [
-        'Mergers and Acquisitions',
-        'Financial and Tax Due Diligence',
-        'Valuation',
-        'Equity Fund Raising',
-        'IPO Readiness',
-        'Restructuring and Post-Merger Integration',
+        'HR Policies, Handbook and Structure',
+        'Payroll Processing and Salary Structuring',
+        'Statutory and Labour Law Compliance',
+        'Recruitment and Onboarding Support',
+        'Performance and Compensation Management',
+        'HR Audit and Due Diligence',
+        'POSH Compliance',
+        'HR Technology and Outsourced HR Desk',
       ],
       deliverables: [
         {
-          title: 'Due diligence report',
-          description:
-            'Findings on earnings, net debt, working capital and tax exposures that affect value or deal terms.',
+          title: 'Policies and documentation',
+          description: 'Employee handbook, HR policies, letter templates and job descriptions.',
         },
         {
-          title: 'Valuation report',
-          description:
-            'A reasoned valuation of the business, shares or intangible assets for the transaction, reporting or regulatory purpose.',
+          title: 'Payroll',
+          description: 'Monthly payroll register, payslips, TDS working, Form 16 and full & final statements.',
         },
         {
-          title: 'Fund raising materials',
-          description: 'Financial model, information memorandum and support through investor discussions.',
+          title: 'Compliance',
+          description: 'Registrations, challans, returns, statutory registers and a compliance calendar.',
         },
         {
-          title: 'IPO readiness assessment',
-          description:
-            'Restated financial statements and a plan to close gaps in reporting, controls and governance before listing.',
+          title: 'Review and audit',
+          description: 'HR audit report, gap analysis, remediation plan and due-diligence notes.',
+        },
+        {
+          title: 'Management reporting',
+          description: 'Monthly HR MIS covering headcount, attrition, payroll cost and compliance status.',
         },
       ],
       phases: [
         {
-          phase: 'Phase 1',
-          timeline: 'Weeks 1–2',
-          name: 'Scope',
+          phase: 'Step 1',
+          timeline: 'Step 1',
+          name: 'Diagnose',
+          summary: 'Understand your structure, headcount, current practices and compliance status.',
+          activities: ['Structure and headcount', 'Current HR practices', 'Compliance status'],
+        },
+        {
+          phase: 'Step 2',
+          timeline: 'Step 2',
+          name: 'Design',
+          summary: 'Build policies, salary structures, processes and a compliance calendar for your business.',
+          activities: ['Policies and handbook', 'Salary structures', 'Compliance calendar'],
+        },
+        {
+          phase: 'Step 3',
+          timeline: 'Step 3',
+          name: 'Implement',
+          summary: 'Roll out systems, documentation, registrations and payroll, with training for your team.',
+          activities: ['Systems and documentation', 'Registrations and payroll', 'Team training'],
+        },
+        {
+          phase: 'Step 4',
+          timeline: 'Step 4',
+          name: 'Sustain',
           summary:
-            'Agree the questions that matter for the transaction or listing, and the information needed.',
-          activities: ['Scope and materiality', 'Information request list', 'Key risk areas'],
-        },
-        {
-          phase: 'Phase 2',
-          timeline: 'Weeks 2–6',
-          name: 'Analyse and value',
-          summary: 'Work through the numbers, records, tax position and value.',
-          activities: ['Earnings and net debt analysis', 'Tax review', 'Valuation analysis'],
-        },
-        {
-          phase: 'Phase 3',
-          timeline: 'To closing',
-          name: 'Support',
-          summary: 'Report findings and support negotiation, filing and integration.',
-          activities: ['Report and discussion', 'Support on deal terms', 'Integration or listing plan'],
+            'Run monthly payroll and compliance, give periodic reviews and MIS, and keep you updated on law changes.',
+          activities: ['Monthly payroll and compliance', 'Periodic reviews and MIS', 'Law-change updates'],
         },
       ],
       idealFor: [
-        'Buyers and investors assessing a target',
-        'Owners preparing a business for sale, investment or fund raising',
-        'Companies planning a main board or SME listing',
+        'Start-ups and new entities setting up HR, payroll and registrations for the first time',
+        'Growing SMEs that have outgrown spreadsheets and need structured HR',
+        'Foreign subsidiaries and branch offices needing a local HR and payroll partner in India',
+        'Companies preparing for fundraising, M&A or an IPO that need HR due diligence',
       ],
       leadPartner: '',
       metrics: [
         {
           label: 'Engagement',
-          value: 'Fixed-scope project',
+          value: 'Project, retainer or Virtual HR',
         },
         {
           label: 'Focus',
-          value: 'Value, diligence, readiness',
+          value: 'People, payroll, compliance',
         },
         {
-          label: 'Timing',
-          value: 'Planning to closing',
+          label: 'Scale',
+          value: '5 to 500+ employees',
         },
       ],
       outcomes: [
-        'Value issues identified before terms are fixed',
-        'A supported valuation and a consistent financial story',
-        'Fewer delays through the transaction',
+        'Correct, on-time payroll every month',
+        'Inspection-ready statutory compliance',
+        'HR that holds up to investor and acquirer due diligence',
       ],
       scope: [
-        'Mergers and Acquisitions',
-        'Financial and Tax Due Diligence',
-        'Valuation',
-        'Equity Fund Raising',
-        'IPO Readiness',
-        'Restructuring and Post-Merger Integration',
+        'HR Policies, Handbook and Structure',
+        'Payroll Processing and Salary Structuring',
+        'Statutory and Labour Law Compliance',
+        'Recruitment and Onboarding Support',
+        'Performance and Compensation Management',
+        'HR Audit and Due Diligence',
+        'POSH Compliance',
+        'HR Technology and Outsourced HR Desk',
       ],
     },
     {
@@ -1228,7 +1256,7 @@ const yl = [
     };
     return (
       <footer className="bg-[#051C2C] text-white border-t border-[#1E293B] typo-footer font-sans">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-12">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
             <div className="space-y-5">
               <a
@@ -1238,42 +1266,47 @@ const yl = [
                   (n.preventDefault(), t('/'));
                 }}
               >
-                <span className="font-serif text-[26px] leading-none font-medium text-white group-hover:text-[#9CC3F5] transition-colors">
-                  SJDS & Co.
-                </span>
+                <img
+                  src="/images/logo-white.png"
+                  alt="JDS Advisory LLP"
+                  width={710}
+                  height={81}
+                  loading="lazy"
+                  className="h-8 w-auto transition-opacity group-hover:opacity-80"
+                />
               </a>
-              <p className="typo-eyebrow text-white/90">Chartered Accountants</p>
+              <p className="typo-eyebrow text-white/90">Advisory &amp; Consultants</p>
               <p className="typo-footer text-white/80 pr-2 max-w-sm">
-                Chartered Accountants and business advisors. Virtual CFO, finance advisory, tax and GST,
-                transactions and technology-led finance and accounting operations for clients in India and
-                abroad.
+                Advisors and consultants to growing businesses. Virtual CFO, finance advisory, tax and GST,
+                HR and payroll services, and technology-led finance and accounting operations for clients in
+                India and abroad.
               </p>
               <div className="pt-2 typo-footer text-white/90 space-y-2.5">
                 <div className="flex items-start gap-2.5">
                   <Iu className="w-4 h-4 text-[#9CC3F5] shrink-0 mt-1" />
                   <span className="text-white/80">
-                    403, Sangam Saphire
+                    1 Upper, Navdeep Complex
                     <br />
-                    Science City Road, Sola
+                    Nr Avon School, Opp Sarthi Bungalows
                     <br />
-                    Ahmedabad, Gujarat 380060
+                    Memnagar, Ahmedabad, Gujarat 380052
                     <br />
                     India
                   </span>
                 </div>
                 <div className="flex items-center gap-2.5">
                   <Du className="w-4 h-4 text-[#9CC3F5] shrink-0" />
-                  <a href="tel:+919925064969" className="text-white/90 hover:underline">
-                    +91 99250 64969
+                  <a href="tel:+919377384031" className="text-white/90 hover:underline">
+                    +91 93773 84031
                   </a>
                 </div>
                 <div className="flex items-center gap-2.5">
                   <C_ha className="w-4 h-4 text-[#9CC3F5] shrink-0" />
                   <a
-                    href="mailto:info@sjdsandco.com"
+                    href="mailto:info@jdsadvisoryllp.com"
                     className="text-white font-medium hover:underline transition-colors break-all"
                   >
-                    info@sjdsandco.com
+                    info@jdsadvisoryllp.com
                   </a>
                 </div>
                 <div className="flex items-center gap-2.5">
@@ -1406,10 +1439,9 @@ const yl = [
               </ul>
             </div>
           </div>
-          <div className="mt-14 pt-8 border-t border-[#1E293B] flex flex-col md:flex-row items-center justify-between gap-4 typo-footer text-white/80">
+          <div className="mt-10 pt-8 border-t border-[#1E293B] flex flex-col md:flex-row items-center justify-between gap-4 typo-footer text-white/80">
             <div className="text-center md:text-left">
-              © 2026 SJDS & Co., Chartered Accountants. ICAI Firm Registration No. 160666W. All rights
-              reserved.
+              © 2026 JDS Advisory LLP. All rights reserved.
             </div>
             <div className="flex flex-wrap items-center justify-center md:justify-end gap-x-6 gap-y-2">
               <a
@@ -1445,7 +1477,7 @@ const yl = [
         }));
     };
     return (
-      <div className="bg-[#F8F9FA] min-h-[70vh] flex items-center py-20 px-4 sm:px-6 lg:px-8 font-sans">
+      <div className="bg-[#F8F9FA] min-h-[70vh] flex items-center py-12 px-4 sm:px-6 lg:px-8 font-sans">
         <div className="max-w-3xl mx-auto w-full">
           <div className="bg-white border border-[#E5E7EB] border-l-4 border-l-[#0057C2] p-8 sm:p-12 shadow-sm">
             <div className="flex items-center gap-2 mb-4">
@@ -1790,7 +1822,7 @@ const yl = [
       id: 'ipo-readiness-starts-in-finance',
       slug: 'ipo-readiness-starts-in-finance',
       title: 'IPO readiness starts in finance, two years before listing',
-      author: 'SJDS & Co.',
+      author: 'JDS Advisory LLP',
       role: 'Transactions',
       date: 'November 2026',
       publishedDate: 'November 2026',
@@ -1839,7 +1871,7 @@ const yl = [
       id: 'what-financial-due-diligence-should-tell-you',
       slug: 'what-financial-due-diligence-should-tell-you',
       title: 'What financial due diligence should tell you before you sign',
-      author: 'SJDS & Co.',
+      author: 'JDS Advisory LLP',
       role: 'Transactions',
       date: 'November 2026',
       publishedDate: 'November 2026',
@@ -1891,7 +1923,7 @@ const yl = [
       id: 'when-a-virtual-cfo-makes-sense',
       slug: 'when-a-virtual-cfo-makes-sense',
       title: 'When a Virtual CFO makes sense, and what good looks like',
-      author: 'SJDS & Co.',
+      author: 'JDS Advisory LLP',
       role: 'CFO advisory',
       date: 'November 2026',
       publishedDate: 'November 2026',
@@ -1936,7 +1968,7 @@ const yl = [
       id: 'why-profit-does-not-always-become-cash',
       slug: 'why-profit-does-not-always-become-cash',
       title: 'Why profit does not always become cash',
-      author: 'SJDS & Co.',
+      author: 'JDS Advisory LLP',
       role: 'Working capital',
       date: 'November 2026',
       publishedDate: 'November 2026',
@@ -1984,7 +2016,7 @@ const yl = [
       id: 'making-month-end-reporting-useful-to-management',
       slug: 'making-month-end-reporting-useful-to-management',
       title: 'Making month-end reporting useful to management',
-      author: 'SJDS & Co.',
+      author: 'JDS Advisory LLP',
       role: 'Finance operations',
       date: 'November 2026',
       publishedDate: 'November 2026',
@@ -2027,7 +2059,7 @@ const yl = [
       id: 'what-your-accountant-needs-at-year-end',
       slug: 'what-your-accountant-needs-at-year-end',
       title: 'What your accountant needs from your books at year end',
-      author: 'SJDS & Co.',
+      author: 'JDS Advisory LLP',
       role: 'Finance and accounting operations',
       date: 'November 2026',
       publishedDate: 'November 2026',
@@ -2195,9 +2227,9 @@ const yl = [
     },
     {
       who: 'Boards and investors',
-      need: 'Independent due diligence, numbers that stand up to scrutiny, and readiness for an acquisition, an investment or an IPO.',
-      link: 'M&A, Due Diligence & IPO Readiness',
-      slug: 'growth-capital-transaction-readiness',
+      need: 'Payroll that is right every month, full statutory and labour law compliance, and HR that holds up to investor and acquirer due diligence.',
+      link: 'HR Services',
+      slug: 'hr-services',
     },
     {
       who: 'Businesses and accounting firms abroad',
@@ -2231,25 +2263,26 @@ const yl = [
       <div className="bg-white text-[#344B58]">
         <section className="relative isolate overflow-hidden bg-[#0B1F2B] text-white">
           <img
-            src="/images/hero-boardroom.jpg"
-            alt="A boardroom table set for a meeting"
-            className="absolute inset-0 -z-10 w-full h-full object-cover opacity-45"
-            width={1376}
-            height={768}
+            src="/images/hero-team.webp"
+            alt="A team working together around a meeting table"
+            className="absolute inset-0 -z-10 w-full h-full object-cover opacity-40 hero-zoom"
+            width={1920}
+            height={1282}
+            fetchpriority="high"
           />
           <div
             className="absolute inset-0 -z-10 bg-gradient-to-r from-[#0B1F2B] via-[#0B1F2B]/85 to-[#0B1F2B]/30"
             aria-hidden="true"
           />
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 sm:pt-28 lg:pt-36 pb-20 sm:pb-28 lg:pb-36">
+          <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 pt-14 sm:pt-20 lg:pt-20 pb-14 sm:pb-20 lg:pb-20">
             <div className="max-w-3xl space-y-7">
-              <C_bt light>Chartered Accountants · Ahmedabad</C_bt>
+              <C_bt light>Advisory &amp; Consultants · Ahmedabad</C_bt>
               <h1 className="typo-hero text-white text-balance">
-                Finance advisory for the decisions that shape the business.
+                Advisory for the decisions that shape the business.
               </h1>
               <p className="typo-intro text-white/85 max-w-2xl">
-                SJDS & Co. works with promoters, CEOs, boards and CFOs of mid-market and multinational
-                companies on cash, funding, reporting, tax, transactions and transformation, and runs finance
+                JDS Advisory LLP works with promoters, CEOs, boards and CFOs of mid-market and multinational
+                companies on cash, funding, reporting, tax, HR and payroll, and transformation, and runs finance
                 and accounting operations for clients in the UK, the US and Australia.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 pt-2">
@@ -2270,15 +2303,37 @@ const yl = [
                 </C_ve>
               </div>
             </div>
+            <dl className="mt-10 sm:mt-14 grid grid-cols-2 lg:grid-cols-4 gap-px bg-white/15 border border-white/15 max-w-5xl">
+              {[
+                ['7', 'Service lines, from Virtual CFO to HR'],
+                ['4', 'Partners leading every engagement'],
+                ['4', 'Countries served: India, UK, US, Australia'],
+                ['1', 'Integrated team for finance, tax and HR'],
+              ].map(([i, o]) => (
+                <div className="bg-[#0B1F2B]/70 backdrop-blur-sm px-5 py-5 sm:px-6 sm:py-6" key={o}>
+                  <dt className="sr-only">{o}</dt>
+                  <dd className="font-serif text-[34px] sm:text-[40px] leading-none text-white">{i}</dd>
+                  <dd className="typo-card-desc text-white/75 mt-2">{o}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
         </section>
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
-            <div className="lg:col-span-5 space-y-5">
+        <section className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+            <div className="lg:col-span-5 space-y-5 lg:sticky lg:top-28 self-start">
               <C_bt>Our point of view</C_bt>
               <h2 className="typo-h2 text-[#112B3A] text-balance">
                 Finance now shapes strategy. Most finance functions have not kept pace.
               </h2>
+              <div className="hidden lg:block overflow-hidden pt-4">
+                <img
+                  src="/images/approach-collaboration.webp"
+                  alt="Advisors reviewing documents with a client"
+                  loading="lazy"
+                  className="w-full aspect-[4/3] object-cover"
+                />
+              </div>
             </div>
             <div className="lg:col-span-7">
               <p className="typo-prominent text-[#344B58] mb-10">
@@ -2301,7 +2356,7 @@ const yl = [
           </div>
         </section>
         <section className="border-t border-[#DDE3E8]">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+          <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-12">
             <div className="space-y-5 mb-10">
               <C_bt>Who we work with</C_bt>
               <h2 className="typo-h2 text-[#112B3A] max-w-3xl">
@@ -2310,7 +2365,10 @@ const yl = [
             </div>
             <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10">
               {yf.map((i) => (
-                <li className="border-t-2 border-[#112B3A] pt-4 space-y-2" key={i.who}>
+                <li
+                  className="group border-t-2 border-[#112B3A] hover:border-[#0057C2] pt-4 space-y-2 transition-colors"
+                  key={i.who}
+                >
                   <h3 className="typo-card-heading text-[#112B3A]">{i.who}</h3>
                   <p className="typo-card-desc text-[#344B58]">{i.need}</p>
                   <C_ve
@@ -2326,9 +2384,63 @@ const yl = [
             </ul>
           </div>
         </section>
+        <section className="border-t border-[#DDE3E8]">
+          <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-12 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <div className="lg:col-span-6 overflow-hidden">
+              <img
+                src="/images/about-team.webp"
+                alt="A team discussing a presentation in a modern office"
+                loading="lazy"
+                width={1600}
+                height={900}
+                className="w-full aspect-[16/10] object-cover transition-transform duration-700 ease-out hover:scale-105"
+              />
+            </div>
+            <div className="lg:col-span-6 space-y-6">
+              <C_bt>The firm</C_bt>
+              <h2 className="typo-h2 text-[#112B3A] text-balance">
+                One team for finance, tax, compliance and HR
+              </h2>
+              <p className="typo-body text-[#344B58]">
+                Every engagement is led by a partner. Because the same team understands your accounts, tax,
+                payroll and regulatory position, nothing falls between advisors and issues are found early.
+              </p>
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {[
+                  'Partner-led engagements',
+                  'Compliance built into every process',
+                  'Confidential handling of financial and employee data',
+                  'Sized for your stage, from start-up to listed group',
+                ].map((i) => (
+                  <li className="flex items-start gap-2.5 typo-card-desc text-[#344B58]" key={i}>
+                    <Th className="w-4 h-4 text-[#0057C2] shrink-0 mt-1" aria-hidden="true" />
+                    <span>{i}</span>
+                  </li>
+                ))}
+              </ul>
+              <div className="flex flex-wrap gap-4 pt-2">
+                <C_ve
+                  to="/about"
+                  onNavigate={e}
+                  className="px-6 py-3 bg-[#112B3A] text-white hover:bg-[#0057C2] typo-btn inline-flex items-center gap-2 transition-colors"
+                >
+                  <span>Meet the partners</span>
+                  <C_ee className="w-4 h-4" />
+                </C_ve>
+                <C_ve
+                  to="/services/hr-services"
+                  onNavigate={e}
+                  className="px-6 py-3 border border-[#112B3A] text-[#112B3A] hover:bg-[#112B3A] hover:text-white typo-btn inline-flex items-center gap-2 transition-colors"
+                >
+                  <span>HR Services</span>
+                </C_ve>
+              </div>
+            </div>
+          </div>
+        </section>
         <section className="bg-[#F5F3EF]">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
               <div className="space-y-5 max-w-2xl">
                 <C_bt>Capabilities</C_bt>
                 <h2 className="typo-h2 text-[#112B3A]">What we do</h2>
@@ -2348,24 +2460,30 @@ const yl = [
                   <C_ve
                     to={`/services/${i.slug}`}
                     onNavigate={e}
-                    className="group grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-8 py-8 items-baseline focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0057C2]"
+                    className="group grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-8 py-7 md:items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0057C2]"
                   >
                     <span className="md:col-span-1 typo-meta text-[#4F6270]">
                       {String(o + 1).padStart(2, '0')}
                     </span>
+                    <div className="hidden md:block md:col-span-2 aspect-[4/3] overflow-hidden bg-[#E5E1D8]">
+                      <Lu
+                        id={i.id}
+                        className="h-full transition-transform duration-700 ease-out group-hover:scale-110"
+                      />
+                    </div>
                     <h3 className="md:col-span-4 typo-h3 text-[#112B3A] group-hover:text-[#0057C2] transition-colors">
                       {i.title}
                     </h3>
-                    <p className="md:col-span-6 typo-body text-[#344B58]">{i.tagline}</p>
+                    <p className="md:col-span-4 typo-body text-[#344B58]">{i.tagline}</p>
                     <C_wh
-                      className="hidden md:block md:col-span-1 justify-self-end w-5 h-5 text-[#112B3A] group-hover:text-[#0057C2] transition-colors"
+                      className="hidden md:block md:col-span-1 justify-self-end w-5 h-5 text-[#112B3A] group-hover:text-[#0057C2] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
                       aria-hidden="true"
                     />
                   </C_ve>
                 </li>
               ))}
             </ul>
-            <div className="mt-14 grid grid-cols-1 lg:grid-cols-12 gap-6 items-baseline">
+            <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-baseline">
               <div className="lg:col-span-3 space-y-1">
                 <div className="typo-eyebrow text-[#0057C2]">How we engage</div>
                 <C_ve
@@ -2394,19 +2512,30 @@ const yl = [
           </div>
         </section>
         {r && (
-          <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28">
-            <div className="mb-12">
+          <section className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+            <div className="mb-10">
               <C_bt>Insights</C_bt>
             </div>
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
               <C_ve
                 to={`/insights/${r.slug}`}
                 onNavigate={e}
                 className="group lg:col-span-7 block focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0057C2]"
               >
-                <div className="bg-[#112B3A] text-white p-8 sm:p-12 min-h-[320px] flex flex-col justify-between">
+                <div className="relative isolate overflow-hidden bg-[#112B3A] text-white p-8 sm:p-12 min-h-[320px] h-full flex flex-col justify-between">
+                  <img
+                    src="/images/glass-building.webp"
+                    alt=""
+                    aria-hidden="true"
+                    loading="lazy"
+                    className="absolute inset-0 -z-10 w-full h-full object-cover opacity-25 transition-transform duration-700 ease-out group-hover:scale-105"
+                  />
+                  <div
+                    className="absolute inset-0 -z-10 bg-gradient-to-t from-[#0B1F2B] via-[#112B3A]/80 to-[#112B3A]/40"
+                    aria-hidden="true"
+                  />
                   <span className="typo-eyebrow text-[#9CC3F5]">{r.category}</span>
-                  <div className="space-y-4 mt-16">
+                  <div className="space-y-4 mt-10">
                     <h3 className="typo-h2 text-white group-hover:underline decoration-1 underline-offset-8">
                       {r.title}
                     </h3>
@@ -2419,7 +2548,7 @@ const yl = [
                 </div>
               </C_ve>
               <ul className="lg:col-span-5 divide-y divide-[#DDE3E8] border-y border-[#DDE3E8] self-start w-full">
-                {s.map((i) => (
+                {s.slice(0, 3).map((i) => (
                   <li key={i.id}>
                     <C_ve
                       to={`/insights/${i.slug}`}
@@ -2449,8 +2578,8 @@ const yl = [
           </section>
         )}
         <section className="border-t border-[#DDE3E8]">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
               <div className="space-y-5 max-w-2xl">
                 <C_bt>Industries</C_bt>
                 <h2 className="typo-h2 text-[#112B3A]">
@@ -2494,7 +2623,7 @@ const yl = [
         </section>
         {n && (
           <section className="bg-[#F6F8FA] border-y border-[#E5E7EB]">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-12 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
               <div className="lg:col-span-6 space-y-5">
                 <C_bt>Technology-led KPO</C_bt>
                 <h2 className="typo-h2 text-[#112B3A]">
@@ -2521,7 +2650,7 @@ const yl = [
             </div>
           </section>
         )}
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28">
+        <section className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end border-t border-[#112B3A] pt-12">
             <div className="lg:col-span-8 space-y-4">
               <h2 className="typo-h2 text-[#112B3A] text-balance">Get in touch</h2>
@@ -2529,10 +2658,10 @@ const yl = [
                 For enquiries about our services, write to us or call our office.
               </p>
               <a
-                href="mailto:info@sjdsandco.com"
+                href="mailto:info@jdsadvisoryllp.com"
                 className="inline-flex items-center min-h-[44px] typo-btn text-[#0057C2] hover:underline"
               >
-                info@sjdsandco.com
+                info@jdsadvisoryllp.com
               </a>
             </div>
             <div className="lg:col-span-4 lg:justify-self-end">
@@ -2571,9 +2700,9 @@ const yl = [
       src: '/images/cap-finance-transformation.webp',
       alt: 'Analytics dashboards on a laptop screen',
     },
-    'growth-capital': {
-      src: '/images/cap-growth-capital.webp',
-      alt: 'Two people shaking hands across a table',
+    'hr-services': {
+      src: '/images/hr-services.webp',
+      alt: 'An HR professional in conversation with a colleague at a desk',
     },
     'tax-regulatory': {
       src: '/images/cap-tax-regulatory.webp',
@@ -2624,12 +2753,14 @@ const yl = [
     'Reporting Automation and Dashboards': Qh,
     'Automation and AI in Finance': Dh,
     'Enterprise Risk Management': lf,
-    'Mergers and Acquisitions': $h,
-    'Financial and Tax Due Diligence': af,
-    Valuation: Eh,
-    'Equity Fund Raising': Xh,
-    'IPO Readiness': nf,
-    'Restructuring and Post-Merger Integration': Wh,
+    'HR Policies, Handbook and Structure': Nh,
+    'Payroll Processing and Salary Structuring': cf,
+    'Statutory and Labour Law Compliance': Lh,
+    'Recruitment and Onboarding Support': _u,
+    'Performance and Compensation Management': gl,
+    'HR Audit and Due Diligence': zh,
+    'POSH Compliance': C_fa,
+    'HR Technology and Outsourced HR Desk': Qh,
     'Tax Planning and Advisory': qh,
     'Cross-Border Taxation': fl,
     'Transfer Pricing': vh,
@@ -2709,7 +2840,10 @@ const yl = [
   Wu = ({ s: e, headingLevel: t = 'h3' }) => {
     const C_n = t;
     return (
-      <ol className="grid grid-cols-1 md:grid-cols-3 gap-6" data-testid="phase-steps">
+      <ol
+        className={`grid grid-cols-1 gap-6 ${e.phases.length === 4 ? 'md:grid-cols-2 lg:grid-cols-4' : 'md:grid-cols-3'}`}
+        data-testid="phase-steps"
+      >
         {e.phases.map((r, s) => (
           <li className="relative bg-[#F6F8FA] p-5 space-y-3" key={r.name}>
             <div className="flex items-center gap-3">
@@ -2777,8 +2911,17 @@ const yl = [
       }, [o.id]),
       (
         <div className="bg-white font-sans text-[#344B58]">
-          <section className="bg-[#0B1F2B] text-white">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 sm:pt-24 pb-14 sm:pb-20">
+          <section className="relative isolate overflow-hidden bg-[#0B1F2B] text-white">
+            <img
+              src="/images/hero-boardroom.jpg"
+              alt="A boardroom table set for a meeting"
+              className="absolute inset-0 -z-10 w-full h-full object-cover opacity-30 hero-zoom"
+            />
+            <div
+              className="absolute inset-0 -z-10 bg-gradient-to-r from-[#0B1F2B] via-[#0B1F2B]/90 to-[#0B1F2B]/60"
+              aria-hidden="true"
+            />
+            <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 pb-10 sm:pb-12">
               <div className="max-w-3xl space-y-5">
                 <div className="flex items-center gap-3">
                   <span className="w-8 h-px bg-[#9CC3F5]" />
@@ -2793,7 +2936,7 @@ const yl = [
               </div>
             </div>
           </section>
-          <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20">
+          <section className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-12">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14">
               <div className="lg:col-span-4">
                 <div
@@ -2814,7 +2957,7 @@ const yl = [
                         onClick={() => s(u)}
                         onKeyDown={(g) => i(g, p)}
                         tabIndex={m ? 0 : -1}
-                        className={`text-left shrink-0 lg:shrink px-4 py-3 lg:-ml-px border-b-2 lg:border-b-0 lg:border-l-2 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0057C2] ${m ? 'border-[#0057C2] text-[#112B3A]' : 'border-transparent text-[#4F6270] hover:text-[#112B3A]'} ${p === W.length - 1 ? 'lg:mt-6' : ''}`}
+                        className={`text-left shrink-0 lg:shrink px-4 py-3 lg:-ml-px border-b-2 lg:border-b-0 lg:border-l-2 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0057C2] ${m ? 'border-[#0057C2] text-[#112B3A] bg-[#EEF4FC]' : 'border-transparent text-[#4F6270] hover:text-[#112B3A] hover:bg-[#F6F8FA]'}`}
                         key={u.id}
                       >
                         <span className="flex items-baseline gap-3">
@@ -2834,7 +2977,7 @@ const yl = [
                 role="tabpanel"
                 id={`panel-${o.id}`}
                 aria-labelledby={`tab-${o.id}`}
-                className="lg:col-span-8 space-y-14"
+                className="lg:col-span-8 space-y-10"
               >
                 <div className="space-y-5">
                   <Lu id={o.id} className="aspect-[21/9]" eager />
@@ -2922,7 +3065,7 @@ const yl = [
             </div>
           </section>
           <section className="border-t border-[#E5E7EB] bg-[#F6F8FA]">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10">
+            <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-12 grid grid-cols-1 lg:grid-cols-12 gap-10">
               <div className="lg:col-span-4 space-y-3">
                 <span className="typo-eyebrow text-[#0057C2]">Engagement models</span>
                 <h2 className="typo-h2 text-[#112B3A]">How we engage</h2>
@@ -2987,9 +3130,18 @@ const yl = [
       }
     };
     return (
-      <div className="space-y-20 pb-24 bg-white font-sans text-[#344B58]">
-        <section className="bg-[#0B1F2B] text-white">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 sm:pt-24 pb-14 sm:pb-20">
+      <div className="space-y-14 pb-16 bg-white font-sans text-[#344B58]">
+        <section className="relative isolate overflow-hidden bg-[#0B1F2B] text-white">
+          <img
+            src="/images/sector-manufacturing.webp"
+            alt="A factory floor with production machinery"
+            className="absolute inset-0 -z-10 w-full h-full object-cover opacity-30 hero-zoom"
+          />
+          <div
+            className="absolute inset-0 -z-10 bg-gradient-to-r from-[#0B1F2B] via-[#0B1F2B]/90 to-[#0B1F2B]/60"
+            aria-hidden="true"
+          />
+          <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 pb-10 sm:pb-12">
             <div className="max-w-3xl space-y-4">
               <div className="flex items-center gap-2 typo-gap-eyebrow">
                 <span className="w-8 h-px bg-[#9CC3F5]" />
@@ -3003,7 +3155,7 @@ const yl = [
             </div>
           </div>
         </section>
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+        <section className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           {or.map((r, s) => (
             <article
               id={r.slug}
@@ -3094,7 +3246,7 @@ const yl = [
             </article>
           ))}
         </section>
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <section className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="bg-[#112B3A] border border-[#1E293B] p-8 sm:p-14 text-white flex flex-col sm:flex-row items-center justify-between gap-8">
             <div className="space-y-3 max-w-2xl">
               <h3 className="typo-h2 text-white">Facing something similar in your business?</h3>
@@ -3177,8 +3329,17 @@ const yl = [
   ],
   Ef = ({ onNavigate: e }) => (
     <div className="bg-white font-sans text-[#344B58]">
-      <section className="bg-[#0B1F2B] text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 sm:pt-24 pb-14 sm:pb-20">
+      <section className="relative isolate overflow-hidden bg-[#0B1F2B] text-white">
+        <img
+          src="/images/approach-collaboration.webp"
+          alt="Advisors reviewing documents with a client"
+          className="absolute inset-0 -z-10 w-full h-full object-cover opacity-30 hero-zoom"
+        />
+        <div
+          className="absolute inset-0 -z-10 bg-gradient-to-r from-[#0B1F2B] via-[#0B1F2B]/90 to-[#0B1F2B]/60"
+          aria-hidden="true"
+        />
+        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 pb-10 sm:pb-12">
           <div className="max-w-3xl space-y-4">
             <div className="flex items-center gap-2 typo-gap-eyebrow">
               <span className="w-8 h-px bg-[#9CC3F5]" />
@@ -3192,7 +3353,7 @@ const yl = [
           </div>
         </div>
       </section>
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+      <section className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-6 space-y-5">
             <h2 className="typo-h2 text-[#112B3A] typo-width-h2">Hands-on, not just advice</h2>
@@ -3220,8 +3381,8 @@ const yl = [
           </div>
         </div>
       </section>
-      <section className="bg-[#F6F8FA] py-16 sm:py-24 border-y border-[#E5E7EB]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <section className="bg-[#F6F8FA] py-12 sm:py-12 border-y border-[#E5E7EB]">
+        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="max-w-3xl space-y-3">
             <span className="typo-eyebrow text-[#0057C2]">Virtual CFO and advisory work</span>
             <h2 className="typo-h2 text-[#112B3A] typo-width-h2">Four stages, at your pace</h2>
@@ -3256,7 +3417,7 @@ const yl = [
           </ol>
         </div>
       </section>
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+      <section className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
           <div className="lg:col-span-5 space-y-3">
             <span className="typo-eyebrow text-[#0057C2]">Bookkeeping for the UK, the US and Australia</span>
@@ -3281,7 +3442,7 @@ const yl = [
           </ol>
         </div>
       </section>
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 sm:pb-24">
+      <section className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 pb-12 sm:pb-16">
         <h2 className="typo-h3 text-[#112B3A] mb-8">How we work with every client</h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {Sf.map((t) => (
@@ -3295,7 +3456,7 @@ const yl = [
           ))}
         </div>
       </section>
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20 sm:pb-28">
+      <section className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 pb-14 sm:pb-20">
         <div className="bg-[#112B3A] p-8 sm:p-12 text-white flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-2 max-w-2xl">
             <h2 className="typo-h3 text-white">Not sure where to start?</h2>
@@ -3564,7 +3725,6 @@ const yl = [
   vl = {
     'virtual-cfo': 'finance-time',
     'finance-operations': 'finance-time',
-    'growth-capital': 'earnings-bridge',
   },
   Tf = ({ onNavigate: e, selectedArticleSlug: t }) => {
     const n = t
@@ -3575,7 +3735,7 @@ const yl = [
       : null;
     if (n)
       return (
-        <article className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-12 bg-white font-sans text-[#344B58]">
+        <article className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10 bg-white font-sans text-[#344B58]">
           <a
             href="/insights"
             onClick={(o) => {
@@ -3598,7 +3758,7 @@ const yl = [
             <h1 className="typo-h1 text-[#112B3A] typo-width-h1 text-balance">{n.title}</h1>
             <div className="flex items-center gap-3 pt-2">
               <div className="w-10 h-10 bg-[#112B3A] text-white typo-card-heading flex items-center justify-center font-bold">
-                SJDS
+                JDS
               </div>
               <div>
                 <div className="typo-meta font-semibold text-[#112B3A]">{n.author}</div>
@@ -3665,8 +3825,17 @@ const yl = [
       };
     return (
       <div className="bg-white font-sans text-[#344B58]">
-        <section className="bg-[#0B1F2B] text-white">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 sm:pt-24 pb-14 sm:pb-20">
+        <section className="relative isolate overflow-hidden bg-[#0B1F2B] text-white">
+          <img
+            src="/images/cap-finance-transformation.webp"
+            alt="Analytics dashboards on a laptop screen"
+            className="absolute inset-0 -z-10 w-full h-full object-cover opacity-30 hero-zoom"
+          />
+          <div
+            className="absolute inset-0 -z-10 bg-gradient-to-r from-[#0B1F2B] via-[#0B1F2B]/90 to-[#0B1F2B]/60"
+            aria-hidden="true"
+          />
+          <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 pb-10 sm:pb-12">
             <div className="max-w-3xl space-y-5">
               <div className="flex items-center gap-3">
                 <span className="w-8 h-px bg-[#9CC3F5]" />
@@ -3682,7 +3851,7 @@ const yl = [
             </div>
           </div>
         </section>
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+        <section className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
           <a
             href={`/insights/${r.slug}`}
             onClick={i(r.slug)}
@@ -3729,7 +3898,7 @@ const yl = [
             ))}
           </ul>
         </section>
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20 sm:pb-28">
+        <section className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 pb-14 sm:pb-20">
           <div className="bg-[#112B3A] p-8 sm:p-12 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-8">
             <div className="space-y-2 max-w-2xl">
               <h2 className="typo-h3 text-white">Questions about a topic covered here?</h2>
@@ -3751,6 +3920,17 @@ const yl = [
     );
   },
   Rf = [
+    {
+      name: 'Rakesh Darji',
+      role: 'Partner and co-founder',
+      focus: ['HR Services', 'Payroll', 'Labour law compliance', 'POSH'],
+      background: [
+        'Leads the firm’s HR Services practice.',
+        'Sets up and runs HR, payroll and statutory compliance for start-ups, SMEs, family businesses and Indian subsidiaries of foreign companies.',
+        'Oversees HR policies, salary structuring, PF, ESIC and labour law compliance, and the transition to the Labour Codes.',
+        'HR audits and due diligence for businesses preparing for fundraising, an acquisition or an IPO.',
+      ],
+    },
     {
       name: 'CA Chintan Janani',
       role: 'Partner and co-founder',
@@ -3810,22 +3990,33 @@ const yl = [
   ],
   If = ({ onNavigate: e }) => (
     <div className="bg-white font-sans text-[#344B58]">
-      <section className="bg-[#0B1F2B] text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 sm:pt-24 pb-14 sm:pb-20">
+      <section className="relative isolate overflow-hidden bg-[#0B1F2B] text-white">
+        <img
+          src="/images/office-reception.webp"
+          alt="A bright, modern office reception"
+          className="absolute inset-0 -z-10 w-full h-full object-cover opacity-35 hero-zoom"
+          width={1600}
+          height={1066}
+        />
+        <div
+          className="absolute inset-0 -z-10 bg-gradient-to-r from-[#0B1F2B] via-[#0B1F2B]/90 to-[#0B1F2B]/65"
+          aria-hidden="true"
+        />
+        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 pb-10 sm:pb-12">
           <div className="max-w-3xl space-y-5">
             <div className="flex items-center gap-3">
               <span className="w-8 h-px bg-[#9CC3F5]" />
               <span className="typo-eyebrow text-[#9CC3F5]">About the firm</span>
             </div>
-            <h1 className="typo-h1 text-white typo-width-h1">About SJDS & Co.</h1>
+            <h1 className="typo-h1 text-white typo-width-h1">About JDS Advisory LLP</h1>
             <p className="typo-intro text-white/80 typo-width-intro">
-              A firm of Chartered Accountants and business advisors, based in Ahmedabad, working with
-              promoters, boards and finance leaders in India and abroad.
+              An advisory and consulting firm based in Ahmedabad, working with promoters, boards, finance
+              leaders and HR teams in India and abroad.
             </p>
           </div>
         </div>
       </section>
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 grid grid-cols-1 lg:grid-cols-12 gap-12">
+      <section className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-12 grid grid-cols-1 lg:grid-cols-12 gap-12">
         <div className="lg:col-span-4">
           <span className="typo-eyebrow text-[#0057C2]">Why we exist</span>
         </div>
@@ -3838,9 +4029,8 @@ const yl = [
             We work with leadership and finance teams to close that gap: a cash and working capital view the
             board can rely on, a faster and cleaner close, reporting that supports decisions, and systems and
             data that scale with the business. We also advise on direct and indirect tax and regulatory
-            compliance, and support buyers, sellers and boards through due diligence, M&A and IPO preparation.
-            As a firm of Chartered Accountants, we work within the Code of Ethics of the Institute of
-            Chartered Accountants of India, including its independence rules for audit clients.
+            compliance, and run HR, payroll and labour law compliance as one integrated service, so people,
+            payroll, tax and the books stay aligned.
           </p>
           <p className="typo-body text-[#344B58]">
             For clients and accounting firms in the UK, the US and Australia, we also run technology-led
@@ -3853,7 +4043,7 @@ const yl = [
         </div>
       </section>
       <section className="border-t border-[#E5E7EB]" aria-labelledby="partners-heading">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 space-y-12">
+        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-12 space-y-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
             <div className="lg:col-span-4 space-y-3">
               <span className="typo-eyebrow text-[#0057C2]">Our partners</span>
@@ -3862,11 +4052,11 @@ const yl = [
               </h2>
             </div>
             <p className="lg:col-span-8 typo-body text-[#344B58] self-end">
-              Each engagement is led by a partner. All three are Chartered Accountants, with backgrounds in
-              large listed groups as well as in practice.
+              Each engagement is led by a partner, with backgrounds in large listed groups as well as in
+              practice.
             </p>
           </div>
-          <ul className="grid grid-cols-1 md:grid-cols-3 gap-x-10 gap-y-12">
+          <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-10 gap-y-12">
             {Rf.map((t) => (
               <li className="border-t-2 border-[#112B3A] pt-5 space-y-4" data-testid="partner" key={t.name}>
                 <div>
@@ -3890,7 +4080,7 @@ const yl = [
         </div>
       </section>
       <section className="bg-[#F5F3EF]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 grid grid-cols-1 lg:grid-cols-12 gap-12">
+        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-12 grid grid-cols-1 lg:grid-cols-12 gap-12">
           <div className="lg:col-span-4 space-y-3">
             <span className="typo-eyebrow text-[#0057C2]">How we work</span>
             <h2 className="typo-h2 text-[#112B3A]">What clients can expect</h2>
@@ -3906,7 +4096,7 @@ const yl = [
           </ol>
         </div>
       </section>
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+      <section className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-12">
         <div className="bg-[#112B3A] p-8 sm:p-12 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <h2 className="typo-h3 text-white max-w-xl">Get in touch</h2>
           <button
@@ -3920,7 +4110,7 @@ const yl = [
       </section>
     </div>
   ),
-  Ar = 'info@sjdsandco.com',
+  Ar = 'info@jdsadvisoryllp.com',
   Df = () => {
     const [e, t] = D.useState({
         fullName: '',
@@ -3990,9 +4180,20 @@ ${O}`),
       h = n.workEmail && (!e.workEmail.trim() || !p(e.workEmail)),
       d = n.message && !e.message.trim();
     return (
-      <div className="space-y-16 pb-24 bg-white font-sans text-[#344B58]">
-        <section className="bg-[#0B1F2B] text-white">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 sm:pt-24 pb-14 sm:pb-20">
+      <div className="space-y-12 pb-16 bg-white font-sans text-[#344B58]">
+        <section className="relative isolate overflow-hidden bg-[#0B1F2B] text-white">
+        <img
+          src="/images/glass-building.webp"
+          alt="A glass office building"
+          className="absolute inset-0 -z-10 w-full h-full object-cover opacity-35 hero-zoom"
+          width={1600}
+          height={1066}
+        />
+        <div
+          className="absolute inset-0 -z-10 bg-gradient-to-r from-[#0B1F2B] via-[#0B1F2B]/90 to-[#0B1F2B]/65"
+          aria-hidden="true"
+        />
+          <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 pb-10 sm:pb-12">
             <div className="max-w-4xl space-y-4">
               <div className="flex items-center gap-2">
                 <span className="w-8 h-px bg-[#9CC3F5]" />
@@ -4006,7 +4207,7 @@ ${O}`),
             </div>
           </div>
         </section>
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <section className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
             <div className="lg:col-span-7 bg-white p-6 sm:p-10 border border-[#E5E7EB] shadow-sm space-y-8">
               {s && (
@@ -4229,11 +4430,11 @@ ${O}`),
                     <div>
                       <span className="font-semibold text-white">Address:</span>
                       <p className="text-white mt-0.5 leading-relaxed">
-                        403, Sangam Saphire
+                        1 Upper, Navdeep Complex
                         <br />
-                        Science City Road, Sola
+                        Nr Avon School, Opp Sarthi Bungalows
                         <br />
-                        Ahmedabad, Gujarat 380060
+                        Memnagar, Ahmedabad, Gujarat 380052
                         <br />
                         India
                       </p>
@@ -4245,10 +4446,10 @@ ${O}`),
                       <span className="font-semibold text-white">Email:</span>
                       <p className="mt-0.5">
                         <a
-                          href="mailto:info@sjdsandco.com"
+                          href="mailto:info@jdsadvisoryllp.com"
                           className="text-white hover:underline font-medium"
                         >
-                          info@sjdsandco.com
+                          info@jdsadvisoryllp.com
                         </a>
                       </p>
                     </div>
@@ -4258,8 +4459,8 @@ ${O}`),
                     <div>
                       <span className="font-semibold text-white">Phone:</span>
                       <p className="mt-0.5">
-                        <a href="tel:+919925064969" className="text-white hover:underline font-medium">
-                          +91 99250 64969
+                        <a href="tel:+919377384031" className="text-white hover:underline font-medium">
+                          +91 93773 84031
                         </a>
                       </p>
                     </div>
@@ -4275,7 +4476,7 @@ ${O}`),
                           rel="noopener noreferrer"
                           className="text-white hover:underline font-medium"
                         >
-                          SJDS & Co.<span className="sr-only">{' on LinkedIn (opens in a new tab)'}</span>
+                          JDS Advisory LLP<span className="sr-only">{' on LinkedIn (opens in a new tab)'}</span>
                         </a>
                       </p>
                     </div>
@@ -4323,7 +4524,7 @@ ${O}`),
     );
   },
   C__f = ({ onNavigate: e }) => (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-12 pb-24 bg-white font-sans text-[#344B58]">
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10 pb-16 bg-white font-sans text-[#344B58]">
       <button
         onClick={() => (e == null ? void 0 : e('/'))}
         className="inline-flex items-center gap-1.5 typo-meta text-[#0057C2] hover:underline font-semibold focus:outline-none focus:ring-2 focus:ring-[#0057C2]"
@@ -4337,13 +4538,13 @@ ${O}`),
           <span className="typo-eyebrow text-[#0057C2]">Privacy</span>
         </div>
         <h1 className="typo-h1 text-[#112B3A] typo-width-h1 text-balance">Privacy notice</h1>
-        <p className="typo-meta text-[#4F6270]">SJDS & Co. · Last updated November 2026</p>
+        <p className="typo-meta text-[#4F6270]">JDS Advisory LLP · Last updated November 2026</p>
       </div>
       <div className="space-y-10 text-left">
         <section className="space-y-3">
           <h2 className="typo-h3 text-[#112B3A]">1. Who we are</h2>
           <p className="typo-legal text-[#344B58] typo-width-body">
-            This website is run by SJDS & Co., Ahmedabad, India (“we”, “us”). This notice explains what
+            This website is run by JDS Advisory LLP, Ahmedabad, India (“we”, “us”). This notice explains what
             personal data we receive through the website and how we use it.
           </p>
         </section>
@@ -4398,13 +4599,13 @@ ${O}`),
           <div className="typo-meta space-y-2 pt-2 text-[#112B3A]">
             <div>
               <strong className="font-semibold">Office:</strong>
-              {' 403, Sangam Saphire, Science City Road, Sola, Ahmedabad, Gujarat 380060, India'}
+              {' 1 Upper, Navdeep Complex, Nr Avon School, Opp Sarthi Bungalows, Memnagar, Ahmedabad, Gujarat 380052, India'}
             </div>
             <div className="flex flex-wrap items-center gap-2">
               <C_ha className="w-4 h-4 text-[#0057C2]" />
               <strong className="font-semibold">Email:</strong>{' '}
-              <a href="mailto:info@sjdsandco.com" className="text-[#0057C2] font-semibold hover:underline">
-                info@sjdsandco.com
+              <a href="mailto:info@jdsadvisoryllp.com" className="text-[#0057C2] font-semibold hover:underline">
+                info@jdsadvisoryllp.com
               </a>
             </div>
           </div>
@@ -4416,7 +4617,7 @@ ${O}`),
     {
       heading: 'About this site',
       paras: [
-        'This website is operated by SJDS & Co., Chartered Accountants (ICAI Firm Registration No. 160666W), with its office at 403, Sangam Saphire, Science City Road, Sola, Ahmedabad, Gujarat 380060, India.',
+        'This website is operated by JDS Advisory LLP, with its registered office at 1 Upper, Navdeep Complex, Nr Avon School, Opp Sarthi Bungalows, Memnagar, Ahmedabad, Gujarat 380052, India.',
         'By using this site you agree to these terms. If you do not agree, please do not use the site.',
       ],
     },
@@ -4430,7 +4631,7 @@ ${O}`),
     {
       heading: 'Professional rules',
       paras: [
-        'SJDS & Co. is a firm of Chartered Accountants registered with the Institute of Chartered Accountants of India and follows its Code of Ethics. This site is provided for information only. It is not an advertisement or a solicitation of work, and nothing on it is intended to create a client relationship.',
+        'This site is provided for information only. It is not an advertisement or a solicitation of work, and nothing on it is intended to create a client relationship.',
         'Where the firm is the statutory auditor of a company, it does not provide services that the Code of Ethics or the Companies Act, 2013 do not permit an auditor to provide to that company.',
       ],
     },
@@ -4449,7 +4650,7 @@ ${O}`),
     {
       heading: 'Intellectual property',
       paras: [
-        'The text, design and graphics on this site belong to SJDS & Co. or are used with permission. You may share links and short quotations with attribution. Please ask before reproducing anything else.',
+        'The text, design and graphics on this site belong to JDS Advisory LLP or are used with permission. You may share links and short quotations with attribution. Please ask before reproducing anything else.',
       ],
     },
     {
@@ -4472,7 +4673,7 @@ ${O}`),
   C_zf = ({ onNavigate: e }) => (
     <div className="bg-white font-sans text-[#344B58]">
       <section className="bg-[#0B1F2B] text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 sm:pt-24 pb-14 sm:pb-20">
+        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 pb-10 sm:pb-12">
           <div className="max-w-3xl space-y-5">
             <div className="flex items-center gap-3">
               <span className="w-8 h-px bg-[#9CC3F5]" />
@@ -4485,7 +4686,7 @@ ${O}`),
           </div>
         </div>
       </section>
-      <section className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 space-y-10">
+      <section className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 space-y-10">
         {Lf.map((t) => (
           <div className="space-y-3" key={t.heading}>
             <h2 className="typo-h3 text-[#112B3A]">{t.heading}</h2>
@@ -4517,7 +4718,6 @@ ${O}`),
     'working-capital-treasury': ['why-profit-does-not-always-become-cash'],
     'finance-operations': ['making-month-end-reporting-useful-to-management'],
     'finance-transformation': ['making-month-end-reporting-useful-to-management'],
-    'growth-capital': ['ipo-readiness-starts-in-finance', 'what-financial-due-diligence-should-tell-you'],
     'global-bookkeeping': ['what-your-accountant-needs-at-year-end'],
   },
   Pr = ({ to: e, onNavigate: t, className: n, children: r }) => (
@@ -4539,7 +4739,7 @@ ${O}`),
     return (
       <div className="bg-white font-sans text-[#344B58]">
         <section className="bg-[#0B1F2B] text-white">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-16 pb-14 sm:pb-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
+          <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 pb-10 sm:pb-12 grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
             <div className="lg:col-span-7">
               <Pr
                 to="/services"
@@ -4570,7 +4770,7 @@ ${O}`),
           aria-label="On this page"
           className="sticky top-[72px] z-30 bg-white/95 backdrop-blur border-b border-[#E5E7EB]"
         >
-          <ul className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex gap-6 overflow-x-auto whitespace-nowrap">
+          <ul className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 flex gap-6 overflow-x-auto whitespace-nowrap">
             {[
               ['overview', 'Overview'],
               ['services', 'Our services'],
@@ -4600,7 +4800,7 @@ ${O}`),
         </nav>
         <section
           id="overview"
-          className="scroll-mt-32 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14"
+          className="scroll-mt-32 max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14"
         >
           <div className="lg:col-span-7 space-y-8">
             <p className="font-serif text-[22px] sm:text-[26px] leading-snug text-[#112B3A]">{e.summary}</p>
@@ -4631,14 +4831,14 @@ ${O}`),
           </aside>
         </section>
         {C_r && (
-          <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-14 sm:pb-20">
+          <section className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 pb-10 sm:pb-12">
             <div className="max-w-4xl">
               <C_r n="1" />
             </div>
           </section>
         )}
         <section id="services" className="scroll-mt-32 bg-[#F5F3EF]">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 space-y-14">
+          <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 space-y-10">
             <C_zu s={e} />
             <Ou s={e} />
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
@@ -4653,7 +4853,7 @@ ${O}`),
             </div>
           </div>
         </section>
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 space-y-14">
+        <section className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 space-y-10">
           <div id="receive" className="scroll-mt-32 space-y-6">
             <h2 className="typo-h2 text-[#112B3A]">What you receive</h2>
             <ol className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-8">
@@ -4694,14 +4894,14 @@ ${O}`),
             </div>
           )}
         </section>
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 sm:pb-24 space-y-10">
+        <section className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 pb-12 sm:pb-16 space-y-10">
           <div
             id="contact"
             className="scroll-mt-32 bg-[#112B3A] p-8 sm:p-12 text-white flex flex-col md:flex-row md:items-center justify-between gap-6"
           >
             <h2 className="typo-h3 text-white max-w-xl">
               {'Discuss '}
-              {e.title.toLowerCase().startsWith('m&a') ? 'a transaction' : 'this capability'}
+              {e.id === 'hr-services' ? 'your HR, payroll or compliance needs' : 'this capability'}
               {' with us.'}
             </h2>
             <Pr
@@ -4715,15 +4915,16 @@ ${O}`),
           </div>
           <div>
             <div className="typo-eyebrow text-[#4F6270] mb-3">Other capabilities</div>
-            <ul className="flex flex-wrap gap-x-6 gap-y-1">
+            <ul className="flex flex-wrap gap-3">
               {i.map((o) => (
                 <li key={o.id}>
                   <Pr
                     to={`/services/${o.slug}`}
                     onNavigate={t}
-                    className="typo-meta text-[#112B3A] hover:text-[#0057C2] underline underline-offset-4 inline-flex items-center min-h-[44px]"
+                    className="group typo-meta text-[#112B3A] border border-[#DDE3E8] bg-white hover:border-[#0057C2] hover:text-[#0057C2] hover:bg-[#EEF4FC] px-4 inline-flex items-center gap-2 min-h-[44px] transition-colors"
                   >
-                    {o.title}
+                    <Lu id={o.id} className="!w-7 !h-7 rounded-full shrink-0" />
+                    <span className="whitespace-nowrap">{o.title}</span>
                   </Pr>
                 </li>
               ))}
@@ -4733,10 +4934,10 @@ ${O}`),
       </div>
     );
   },
-  Me = 'SJDS & Co.',
-  $f = 'https://sjdsandco.com',
+  Me = 'JDS Advisory LLP',
+  $f = 'https://jdsadvisoryllp.com',
   Br =
-    'SJDS & Co., Chartered Accountants, Ahmedabad: Virtual CFO and finance advisory, transactions and IPO readiness, direct tax, GST and regulatory advice, and technology-led finance and accounting operations for clients in India and abroad.';
+    'JDS Advisory LLP, Advisory & Consultants, Ahmedabad: Virtual CFO and finance advisory, HR and payroll services, direct tax, GST and regulatory advice, and technology-led finance and accounting operations for clients in India and abroad.';
 function Uf(e) {
   var r, s, i;
   const t = e.pathname,
@@ -4760,7 +4961,7 @@ function Vf(e) {
 }
 function Hf(e) {
   const t = e.pathname;
-  if (t === '/' || t === '') return `${Me} | Chartered Accountants`;
+  if (t === '/' || t === '') return `${Me} | Advisory & Consultants`;
   if (t.startsWith('/services')) {
     const r = e.searchParams.get('tab') || t.split('/')[2],
       s = W.find((i) => i.slug === r);
@@ -4936,6 +5137,14 @@ function Qf() {
         {s()}
       </main>
       <C_ff onNavigate={n} />
+      <BackToTop />
+      <a
+        href="tel:+919377384031"
+        className="lg:hidden fixed bottom-5 right-5 z-40 w-14 h-14 rounded-full bg-[#0057C2] text-white shadow-lg shadow-[#0B1F2B]/30 flex items-center justify-center hover:bg-[#112B3A] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#0057C2]"
+        aria-label="Call JDS Advisory LLP on +91 93773 84031"
+      >
+        <Du className="w-6 h-6" aria-hidden="true" />
+      </a>
     </div>
   );
 }

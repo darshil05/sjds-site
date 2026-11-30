@@ -1,6 +1,6 @@
-# SJDS & Co. — website
+# JDS Advisory LLP — website
 
-Marketing website for SJDS & Co., Chartered Accountants (Ahmedabad). Rebuilt as a standalone Vite + React project
+Marketing website for JDS Advisory LLP, Advisory & Consultants (Ahmedabad). Rebuilt as a standalone Vite + React project
 that matches the reference site page for page.
 
 ## Run locally
@@ -29,7 +29,7 @@ Requires Node 18+.
 `/`, `/services` (+ 7 service pages), `/industries` (+ 5 industry pages, `/sectors` alias), `/approach`,
 `/insights` (+ 6 articles), `/about`, `/contact`, `/privacy`, `/terms`, and a 404 page.
 
-The contact form opens the visitor's email client (`mailto:info@sjdsandco.com`); there is no backend.
+The contact form opens the visitor's email client (`mailto:info@jdsadvisoryllp.com`); there is no backend.
 
 ## Project layout
 
@@ -53,3 +53,15 @@ Verified against the reference in Chrome:
 - **Page content:** all 29 routes have identical text, element structure, CSS classes and page titles.
 - **Styling:** computed styles (colours, fonts, spacing, borders, shadows, filters, transitions) are identical on the 10 main pages.
 - **Interactions:** all hover and focus rules used by the site match.
+
+## Photo sources
+
+These photos come from Unsplash and are used under the [Unsplash licence](https://unsplash.com/license) (free for commercial use, no attribution required):
+
+| File | Source |
+| --- | --- |
+| `public/images/hero-team.webp` | https://unsplash.com/photos/faEfWCdOKIg |
+| `public/images/about-team.webp` | https://unsplash.com/photos/w4j16upQBqE |
+| `public/images/hr-services.webp` | https://unsplash.com/photos/FAWfiEh096E |
+| `public/images/office-reception.webp` | https://unsplash.com/photos/srTPWPbK0Dg |
+| `public/images/glass-building.webp` | https://unsplash.com/photos/T0iFfJw-rB0 |

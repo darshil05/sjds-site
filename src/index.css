@@ -1,4 +1,4 @@
-/* SJDS & Co. — styles. Tailwind utilities + the site's own design system (copied from the original build). */
+/* JDS Advisory LLP — styles. Tailwind utilities + the site's own design system (copied from the original build). */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -485,4 +485,37 @@
 }
 ::-webkit-scrollbar-thumb:hover {
   background: #94a3b8;
+}
+
+/* Motion: smooth anchor scrolling, arrow nudges and a slow hero zoom. Disabled for reduced-motion users. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+  /* Arrow icons nudge forward when their link or button is hovered. */
+  a .lucide-arrow-right,
+  button .lucide-arrow-right {
+    transition: transform 0.2s ease-out;
+  }
+  a:hover .lucide-arrow-right,
+  button:hover .lucide-arrow-right {
+    transform: translateX(3px);
+  }
+  .hero-zoom {
+    animation: hero-zoom 18s ease-out both;
+  }
+  @keyframes hero-zoom {
+    from {
+      transform: scale(1.08);
+    }
+    to {
+      transform: scale(1);
+    }
+  }
+}
+
+/* Avoid single-word last lines in body copy. */
+p,
+li {
+  text-wrap: pretty;
 }
