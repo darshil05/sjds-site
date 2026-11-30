@@ -1,6 +1,7 @@
 /* JDS Advisory LLP website — app code (pages, components, routing). */
 import * as D from 'react';
 import BackToTop from './BackToTop.jsx';
+import { WEB3FORMS_ACCESS_KEY, WEB3FORMS_ENDPOINT } from './config.js';
 
 const ci = D; // second React alias used by the original build
 import {
@@ -2306,7 +2307,7 @@ const yl = [
             <dl className="mt-10 sm:mt-14 grid grid-cols-2 lg:grid-cols-4 gap-px bg-white/15 border border-white/15 max-w-5xl">
               {[
                 ['7', 'Service lines, from Virtual CFO to HR'],
-                ['4', 'Partners leading every engagement'],
+                ['8', 'HR, payroll and compliance services'],
                 ['4', 'Countries served: India, UK, US, Australia'],
                 ['1', 'Integrated team for finance, tax and HR'],
               ].map(([i, o]) => (
@@ -2424,7 +2425,7 @@ const yl = [
                   onNavigate={e}
                   className="px-6 py-3 bg-[#112B3A] text-white hover:bg-[#0057C2] typo-btn inline-flex items-center gap-2 transition-colors"
                 >
-                  <span>Meet the partners</span>
+                  <span>About the firm</span>
                   <C_ee className="w-4 h-4" />
                 </C_ve>
                 <C_ve
@@ -3931,44 +3932,6 @@ const yl = [
         'HR audits and due diligence for businesses preparing for fundraising, an acquisition or an IPO.',
       ],
     },
-    {
-      name: 'CA Chintan Janani',
-      role: 'Partner and co-founder',
-      focus: [
-        'Global delivery and reporting',
-        'Ind AS',
-        'ERP',
-        'Consolidation',
-        'Capital markets',
-        'Automation and AI',
-      ],
-      background: [
-        'Global delivery and reporting experience.',
-        'Financial reporting and tariff structuring at Torrent Power Ltd.',
-        'At the Adani Group: record-to-report governance, XBRL lead across more than 150 entities, and consolidation of 30 entities under Ind AS.',
-        'Mergers and acquisitions, and offer-document work for public issues.',
-      ],
-    },
-    {
-      name: 'CA Shivam Soni',
-      role: 'Partner and co-founder',
-      focus: ['Ind AS', 'IPO restatements', 'Listed-company audits'],
-      background: [
-        'More than three years in finance, accounts and audit at the Adani Group.',
-        'Own practice, Shivam Soni & Co., since 2019; peer-reviewed firm.',
-        'Statutory auditor of two main-board and one SME listed companies, and restated financial statements for IPO offer documents.',
-      ],
-    },
-    {
-      name: 'CA Dhaval Shah',
-      role: 'Partner and co-founder',
-      focus: ['Ind AS', 'ERP', 'Valuation', 'Audit', 'Automation and AI'],
-      background: [
-        'Chartered Accountant and Registered Valuer, with more than 19 years of experience: 14 in industry and 5 in practice.',
-        'Senior finance and audit roles at the Adani Group and Vodafone.',
-        'Non-executive director of a listed pharmaceutical company.',
-      ],
-    },
   ],
   Mf = [
     {
@@ -4046,17 +4009,16 @@ const yl = [
         <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-12 space-y-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
             <div className="lg:col-span-4 space-y-3">
-              <span className="typo-eyebrow text-[#0057C2]">Our partners</span>
+              <span className="typo-eyebrow text-[#0057C2]">Leadership</span>
               <h2 id="partners-heading" className="typo-h2 text-[#112B3A]">
-                The people who lead the work
+                Who leads the work
               </h2>
             </div>
             <p className="lg:col-span-8 typo-body text-[#344B58] self-end">
-              Each engagement is led by a partner, with backgrounds in large listed groups as well as in
-              practice.
+              Engagements are led by the firm's partner, who works directly with each client.
             </p>
           </div>
-          <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-10 gap-y-12">
+          <ul className="grid grid-cols-1 max-w-3xl gap-x-10 gap-y-12">
             {Rf.map((t) => (
               <li className="border-t-2 border-[#112B3A] pt-5 space-y-4" data-testid="partner" key={t.name}>
                 <div>
@@ -4123,6 +4085,8 @@ const yl = [
       [s, i] = D.useState(!1),
       [o, l] = D.useState(''),
       [c, u] = D.useState(!1),
+      [st, setSt] = D.useState('idle'),
+      [bot, setBot] = D.useState(''),
       p = (f) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f),
       m = (f) => {
         const { name: x, value: j } = f.target;
@@ -4137,7 +4101,7 @@ const yl = [
           [f.target.name]: !0,
         }));
       },
-      y = (f) => {
+      y = async (f) => {
         (f.preventDefault(),
           r({
             fullName: !0,
@@ -4161,12 +4125,46 @@ const yl = [
             e.message.trim(),
           ].filter((F, xe) => F !== '' || xe === 4).join(`
 `);
-        (l(`Subject: ${A}
+        if (st === 'sending') return;
+        if (bot) {
+          setSt('sent');
+          return;
+        }
+        (setSt('sending'), i(!1));
+        try {
+          const res = await fetch(WEB3FORMS_ENDPOINT, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({
+              access_key: WEB3FORMS_ACCESS_KEY,
+              subject: `Website enquiry: ${e.company.trim()}`,
+              from_name: 'JDS Advisory LLP website',
+              name: e.fullName.trim(),
+              company: e.company.trim(),
+              email: e.workEmail.trim(),
+              area_of_interest: e.areaOfInterest || 'Not specified',
+              message: e.message.trim(),
+              page: window.location.href,
+            }),
+          });
+          const json = await res.json().catch(() => ({}));
+          if (!res.ok || !json.success) throw new Error(json.message || `HTTP ${res.status}`);
+          (setSt('sent'),
+            t({ fullName: '', company: '', workEmail: '', areaOfInterest: '', message: '' }),
+            r({}));
+        } catch {
+          // Sending failed: fall back to preparing an email in the visitor's own email app.
+          (setSt('error'),
+            l(`Subject: ${A}
 
 ${O}`),
-          u(!1),
-          i(!0),
-          (window.location.href = `mailto:${Ar}?subject=${encodeURIComponent(A)}&body=${encodeURIComponent(O)}`));
+            u(!1),
+            i(!0));
+        }
+      },
+      mailtoHref = () => {
+        const A = `Enquiry from ${e.company.trim()}`;
+        return `mailto:${Ar}?subject=${encodeURIComponent(A)}&body=${encodeURIComponent(o.replace(/^Subject:.*\n\n/, ''))}`;
       },
       v = async () => {
         try {
@@ -4210,21 +4208,37 @@ ${O}`),
         <section className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
             <div className="lg:col-span-7 bg-white p-6 sm:p-10 border border-[#E5E7EB] shadow-sm space-y-8">
-              {s && (
+              {st === 'sent' && (
                 <div
                   role="status"
+                  aria-live="polite"
+                  data-testid="sent-notice"
+                  className="p-5 bg-[#ECFDF3] border border-[#A6E3BF] text-[#112B3A] space-y-2 text-left"
+                >
+                  <div className="flex items-center gap-2 font-semibold text-[#112B3A]">
+                    <Th className="w-5 h-5 shrink-0 text-[#15803D]" />
+                    <span>Thank you, your enquiry has been sent</span>
+                  </div>
+                  <p className="typo-card-desc text-[#344B58]">
+                    A senior member of our team will read it and reply by email, usually within one working
+                    day. For anything urgent, call us on +91 93773 84031.
+                  </p>
+                </div>
+              )}
+              {s && (
+                <div
+                  role="alert"
                   aria-live="polite"
                   data-testid="draft-notice"
                   className="p-5 bg-[#FFF8EB] border border-[#F2D6A2] text-[#112B3A] space-y-3 text-left"
                 >
                   <div className="flex items-center gap-2 font-semibold text-[#112B3A]">
                     <Uh className="w-5 h-5 shrink-0 text-[#B45309]" />
-                    <span>Not sent yet: please finish in your email app</span>
+                    <span>We couldn't send your enquiry just now</span>
                   </div>
                   <p className="typo-card-desc text-[#344B58]">
-                    {'We have asked your email app to open a draft addressed to '}
-                    {Ar}. Your enquiry reaches us only when you press Send there. If no draft appeared, copy
-                    the message below and email it to us.
+                    {'Please send it by email instead: open it in your email app, or copy the message and send it to '}
+                    {Ar}. You can also call us on +91 93773 84031.
                   </p>
                   <div className="flex flex-wrap items-center gap-3">
                     <button
@@ -4234,8 +4248,8 @@ ${O}`),
                     >
                       {c ? 'Copied' : 'Copy message'}
                     </button>
-                    <a href={`mailto:${Ar}`} className="typo-btn text-[#0057C2] underline">
-                      {Ar}
+                    <a href={mailtoHref()} className="typo-btn text-[#0057C2] underline">
+                      Open in my email app
                     </a>
                   </div>
                 </div>
@@ -4247,6 +4261,16 @@ ${O}`),
                     Fields marked with an asterisk (*) are required.
                   </p>
                 </div>
+                <input
+                  type="text"
+                  name="botcheck"
+                  value={bot}
+                  onChange={(f) => setBot(f.target.value)}
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  className="hidden"
+                />
                 <div className="text-left">
                   <label htmlFor="fullName" className="block typo-label text-[#112B3A] mb-1.5">
                     {'Full name '}
@@ -4406,15 +4430,16 @@ ${O}`),
                   <div className="typo-helper text-[#4F6270] text-left">We will reply to you by email.</div>
                   <button
                     type="submit"
-                    className="w-full sm:w-auto px-8 py-3.5 bg-[#112B3A] hover:bg-[#0057C2] text-white typo-btn shadow-sm transition-all flex items-center justify-center gap-2 border border-[#112B3A] focus:outline-none focus:ring-2 focus:ring-[#0057C2] focus:ring-offset-2"
+                    disabled={st === 'sending'}
+                    className="w-full sm:w-auto px-8 py-3.5 bg-[#112B3A] hover:bg-[#0057C2] disabled:opacity-70 disabled:cursor-wait text-white typo-btn shadow-sm transition-all flex items-center justify-center gap-2 border border-[#112B3A] focus:outline-none focus:ring-2 focus:ring-[#0057C2] focus:ring-offset-2"
                   >
-                    <C_ha className="w-4 h-4" />
-                    <span>Open in my email app</span>
+                    {st === 'sending' ? (
+                      D.createElement(tf, { className: 'w-4 h-4 animate-spin', 'aria-hidden': 'true' })
+                    ) : (
+                      <C_ha className="w-4 h-4" aria-hidden="true" />
+                    )}
+                    <span>{st === 'sending' ? 'Sending…' : 'Send enquiry'}</span>
                   </button>
-                  <p className="typo-helper text-[#4F6270] mt-3" data-testid="form-delivery-note">
-                    This form does not send anything by itself. It prepares an email in your own email app,
-                    and your enquiry is sent only when you press Send there.
-                  </p>
                 </div>
               </form>
             </div>
@@ -4555,9 +4580,9 @@ ${O}`),
             create an account.
           </p>
           <p className="typo-legal text-[#344B58] typo-width-body">
-            The contact form does not send or store anything on our side. It prepares an email in your own
-            email app. We receive your name, company, email address and message only if you choose to send
-            that email, or if you write to us directly.
+            When you submit the contact form, your name, company, email address, area of interest and message
+            are sent to us by email through Web3Forms, a form-delivery service. We do not store them on this
+            website. You can also write to us directly by email instead.
           </p>
           <p className="typo-legal text-[#344B58] typo-width-body">
             Like any website, the pages are delivered by a hosting provider, and the fonts are loaded from
