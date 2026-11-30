@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.DS_Store
+*.log
+# original site files used only for reverse-engineering/comparison (not part of the project)
+reference/
