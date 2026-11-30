@@ -65,3 +65,17 @@ These photos come from Unsplash and are used under the [Unsplash licence](https:
 | `public/images/hr-services.webp` | https://unsplash.com/photos/FAWfiEh096E |
 | `public/images/office-reception.webp` | https://unsplash.com/photos/srTPWPbK0Dg |
 | `public/images/glass-building.webp` | https://unsplash.com/photos/T0iFfJw-rB0 |
+
+## SEO
+
+`npm run build` runs `vite build` and then `scripts/prerender.mjs`, which:
+
+- pre-renders every page (home, services, industries, approach, insights, about, contact, privacy, terms) to
+  `dist/<path>/index.html`, so search engines and link previews see real text without running JavaScript;
+- gives each page its own `<title>`, meta description, canonical URL (`https://www.jdsadvisoryllp.com/...`)
+  and Open Graph / Twitter tags (share image: `public/og-card.png`);
+- writes `dist/sitemap.xml` and `dist/robots.txt` from the same page list, so new services, industries or
+  articles are picked up automatically.
+
+`index.html` also carries `ProfessionalService` structured data (address, phone, email, LinkedIn) for
+Google's local results. Page descriptions for fixed pages live in `PAGE_DESCRIPTIONS` in `src/App.jsx`.

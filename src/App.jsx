@@ -1313,7 +1313,7 @@ const yl = [
                 <div className="flex items-center gap-2.5">
                   <Mu className="w-4 h-4 text-[#9CC3F5] shrink-0" aria-hidden="true" />
                   <a
-                    href="https://www.linkedin.com/company/sjds-co/"
+                    href="https://www.linkedin.com/company/jdsadvisoryllp/"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center min-h-[44px] text-white/90 hover:underline"
@@ -4512,7 +4512,7 @@ ${O}`),
                       <span className="font-semibold text-white">LinkedIn:</span>
                       <p className="mt-0.5">
                         <a
-                          href="https://www.linkedin.com/company/sjds-co/"
+                          href="https://www.linkedin.com/company/jdsadvisoryllp/"
                           target="_blank"
                           rel="noopener noreferrer"
                           className="text-white hover:underline font-medium"
@@ -4976,7 +4976,7 @@ ${O}`),
     );
   },
   Me = 'JDS Advisory LLP',
-  $f = 'https://jdsadvisoryllp.com',
+  $f = 'https://www.jdsadvisoryllp.com',
   Br =
     'JDS Advisory LLP, Advisory & Consultants, Ahmedabad: Virtual CFO and finance advisory, HR and payroll services, direct tax, GST and regulatory advice, and technology-led finance and accounting operations for clients in India and abroad.';
 function Uf(e) {
@@ -4988,8 +4988,25 @@ function Uf(e) {
     : t.startsWith('/industries') || t.startsWith('/sectors')
       ? ((s = or.find((o) => o.slug === n)) == null ? void 0 : s.tagline) || Br
       : (t.startsWith('/insights') && ((i = _t.find((o) => o.slug === n)) == null ? void 0 : i.abstract)) ||
+        PAGE_DESCRIPTIONS[t] ||
         Br;
 }
+const PAGE_DESCRIPTIONS = {
+  '/services':
+    'Services of JDS Advisory LLP, Ahmedabad: Virtual CFO, finance and accounting operations, treasury and working capital, controllership and reporting, finance transformation, HR and payroll services, and tax and regulatory advisory.',
+  '/industries':
+    'Industries JDS Advisory LLP works with: manufacturing and engineering, infrastructure and energy, pharmaceuticals, consumer products and distribution, and growing multi-entity businesses.',
+  '/approach':
+    'How JDS Advisory LLP runs an engagement: diagnose, prioritise, implement with your team and hand over documented processes, with a partner leading the work.',
+  '/insights':
+    'Insights from JDS Advisory LLP on cash and working capital, month-end reporting, Virtual CFO support, due diligence and IPO readiness.',
+  '/about':
+    'About JDS Advisory LLP, an advisory and consulting firm in Memnagar, Ahmedabad, led by Rakesh Darji, offering finance, tax, compliance and HR services in India and abroad.',
+  '/contact':
+    'Contact JDS Advisory LLP, Memnagar, Ahmedabad. Call +91 93773 84031 or email info@jdsadvisoryllp.com to discuss finance, tax, HR or payroll support.',
+  '/privacy': 'Privacy notice of JDS Advisory LLP: what personal data the website receives and how it is used.',
+  '/terms': 'Terms of use and disclaimer for the JDS Advisory LLP website.',
+};
 function Vf(e) {
   var s;
   ((document.title = Hf(e)),
@@ -4999,6 +5016,16 @@ function Vf(e) {
   const n = e.searchParams.get('tab'),
     r = n && W.some((i) => i.slug === n) ? n : null;
   t.href = $f + (r ? `/services/${r}` : e.pathname === '' ? '/' : e.pathname);
+  // Keep social-sharing tags in step with the page being viewed.
+  const meta = (attr, key, value) => {
+    const el = document.querySelector(`meta[${attr}="${key}"]`);
+    el && el.setAttribute('content', value);
+  };
+  (meta('property', 'og:title', document.title),
+    meta('property', 'og:description', Uf(e)),
+    meta('property', 'og:url', t.href),
+    meta('name', 'twitter:title', document.title),
+    meta('name', 'twitter:description', Uf(e)));
 }
 function Hf(e) {
   const t = e.pathname;
@@ -5026,6 +5053,12 @@ function Hf(e) {
     '/terms': 'Terms of use and disclaimer',
   };
   return n[t] ? `${n[t]} | ${Me}` : `Page not found | ${Me}`;
+}
+/* Location object for build-time pre-rendering of a given path (no window available). */
+function ssrLocation(path) {
+  const [pathname, query = ''] = path.split('?');
+  const search = query ? `?${query}` : '';
+  return { pathname, search, hash: '', searchParams: new URLSearchParams(search) };
 }
 function us() {
   if (typeof window > 'u')
@@ -5068,8 +5101,8 @@ function us() {
     searchParams: new URLSearchParams(t),
   };
 }
-function Qf() {
-  const [e, t] = D.useState(us);
+function Qf({ ssrPath } = {}) {
+  const [e, t] = D.useState(() => (ssrPath ? ssrLocation(ssrPath) : us()));
   D.useEffect(() => {
     const i = () => {
       t(us());
@@ -5191,3 +5224,14 @@ function Qf() {
 }
 
 export default Qf;
+
+/* Used by scripts/prerender.mjs to build per-page HTML, titles, descriptions and the sitemap. */
+export const SEO = {
+  site: $f,
+  name: Me,
+  services: W.map((x) => x.slug),
+  industries: or.map((x) => x.slug),
+  articles: _t.map((x) => x.slug),
+  title: (path) => Hf(ssrLocation(path)),
+  description: (path) => Uf(ssrLocation(path)),
+};
