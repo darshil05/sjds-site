@@ -3924,8 +3924,12 @@ const yl = [
     {
       name: 'Rakesh Darji',
       role: 'Partner and co-founder',
-      focus: ['HR Services', 'Payroll', 'Labour law compliance', 'POSH'],
+      photo: '/images/rakesh-darji.webp',
+      focus: ['Accounting (Ind AS)', 'Tax', 'FP&A', 'Fintech', 'HR Services', 'Payroll'],
       background: [
+        'More than 20 years of corporate experience and professional expertise.',
+        'Former Adani Group.',
+        'Accounting under Ind AS, taxation, and financial planning and analysis (FP&A), with experience in fintech.',
         'Leads the firm’s HR Services practice.',
         'Sets up and runs HR, payroll and statutory compliance for start-ups, SMEs, family businesses and Indian subsidiaries of foreign companies.',
         'Oversees HR policies, salary structuring, PF, ESIC and labour law compliance, and the transition to the Labour Codes.',
@@ -4021,9 +4025,22 @@ const yl = [
           <ul className="grid grid-cols-1 max-w-3xl gap-x-10 gap-y-12">
             {Rf.map((t) => (
               <li className="border-t-2 border-[#112B3A] pt-5 space-y-4" data-testid="partner" key={t.name}>
-                <div>
-                  <h3 className="typo-h3 text-[#112B3A]">{t.name}</h3>
-                  <div className="typo-meta text-[#4F6270] mt-1">{t.role}</div>
+                <div className="flex items-center gap-5">
+                  {t.photo && (
+                    <img
+                      src={t.photo}
+                      alt={`Portrait of ${t.name}`}
+                      width={385}
+                      height={385}
+                      loading="lazy"
+                      className="w-24 h-24 sm:w-28 sm:h-28 rounded-full object-cover shrink-0 ring-4 ring-[#EEF4FC]"
+                    />
+                  )}
+                  <div>
+                    <h3 className="typo-h3 text-[#112B3A]">{t.name}</h3>
+                    <div className="typo-meta text-[#4F6270] mt-1">{t.role}</div>
+                    {t.headline && <div className="typo-card-desc text-[#344B58] mt-1">{t.headline}</div>}
+                  </div>
                 </div>
                 <div className="typo-eyebrow text-[#0057C2] leading-relaxed">{t.focus.join(' · ')}</div>
                 <ul className="space-y-2 typo-card-desc text-[#344B58]">
